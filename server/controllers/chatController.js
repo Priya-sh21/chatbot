@@ -33,8 +33,8 @@ export const getChats = async (req, res) => {
 // API controller for deleting a message 
 export const deleteChat = async (req, res) => {
     try {
-        const {chatId} = req.params.id;
-        const userId = req.body
+        const userId = req.user._id
+        const {chatId} = req.body;
         await Chat.deleteOne({ _id: chatId, userId })
         res.json({ success: true, message: "Chat deleted successfully" });
     } catch (error) {
